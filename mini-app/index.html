@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TaraTech Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f2f2f7;
+    --text: #111111;
+    --hint: #6b7280;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --accent: #2481cc;
+    --accent-text: #ffffff;
+    --danger: #dc2626;
+    --ok: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px 16px 32px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header { margin-bottom: 16px; }
+  header h1 { font-size: 22px; font-weight: 800; }
+  header p { color: var(--hint); font-size: 14px; }
+  .hello { font-size: 15px; margin-bottom: 16px; }
+  .hello b { font-weight: 700; }
+  h2 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  details { margin-bottom: 12px; }
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary .from { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  details[open ] > summary { border-radius: 14px 14px 0 0; border-bottom: none; }
+  .variants {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 4px 14px 14px;
+    background: var(--card);
+  }
+  .product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .product:first-child { border-top: none; }
+  .product .info { min-width: 0; }
+  .product .name { font-weight: 700; font-size: 15px; }
+  .product .meta { font-size: 13px; color: var(--hint); }
+  .product .price { font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge.out { color: var(--danger); background: rgba(220, 38, 38, 0.1); }
+  .badge.ok { color: var(--ok); background: rgba(22, 163, 74, 0.1); }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+  .btn.secondary {
+    background: var(--bg2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .order-btn {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .order-btn:disabled { opacity: 0.45; cursor: default; }
+  .note { font-size: 13px; color: var(--hint); margin-top: 12px; }
+  .row { display: flex; gap: 10px; }
+  .row .btn { flex: 1; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>TaraTech Studio</h1>
+    <p>Toko digital &bull; @taratechstudio_bot</p>
+  </header>
+
+  <p class="hello" id="hello">Halo, selamat datang.</p>
+
+  <h2>&#128717; Katalog Produk</h2>
+
+  <details open>
+    <summary>Gemini <span class="from">Mulai Rp15.000</span></summary>
+    <div class="variants">
+      <div class="product">
+        <div class="info">
+          <div class="name">Gemini Pro Head <span class="badge out">Stok Habis</span></div>
+          <div class="meta">Terjual 0</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp55.000</div>
+          <button class="order-btn" disabled>Habis</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">Gemini Pro Invite <span class="badge out">Stok Habis</span></div>
+          <div class="meta">Terjual 2</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp15.000</div>
+          <button class="order-btn" disabled>Habis</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">Gemini Ultra Sharing <span class="badge ok">Stok 10</span></div>
+          <div class="meta">Terjual 0</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp70.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Akses Channel Claude <span class="from">Mulai Rp5.000</span></summary>
+    <div class="variants">
+      <div class="product">
+        <div class="info">
+          <div class="name">24 Jam <span class="badge ok">Tersedia</span></div>
+          <div class="meta">Guest Pass Claude Pro &bull; Terjual 11</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp5.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">1 Minggu <span class="badge ok">Tersedia</span></div>
+          <div class="meta">Guest Pass Claude Pro &bull; Terjual 6</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp15.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">1 Bulan <span class="badge ok">Tersedia</span></div>
+          <div class="meta">Guest Pass Claude Pro &bull; Terjual 0</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp49.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">Lifetime <span class="badge ok">Tersedia</span></div>
+          <div class="meta">Selama channel beroperasi &bull; Terjual 0</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp99.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Claude Pro 7d <span class="from">Mulai Rp15.000</span></summary>
+    <div class="variants">
+      <div class="product">
+        <div class="info">
+          <div class="name">Claude Pro 7d Sharing <span class="badge ok">Tersedia</span></div>
+          <div class="meta">Terjual 2</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp15.000</div>
+          <button class="order-btn" data-bot>Order</button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="info">
+          <div class="name">Claude Pro 7d Private <span class="badge out">Stok Habis</span></div>
+          <div class="meta">Terjual 1</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">Rp45.000</div>
+          <button class="order-btn" disabled>Habis</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <h2>&#9203; Cek Sisa Waktu Akses</h2>
+  <div class="card">
+    <p style="font-size:14px">Sudah beli akses channel? Cek sisa waktunya lewat bot.</p>
+    <button class="btn" data-bot>Cek Sisa Waktu</button>
+  </div>
+
+  <h2>&#128161; Bukti &amp; Info Toko</h2>
+  <div class="card">
+    <div class="row">
+      <a class="btn" href="https://muse.ai/s/bukti-harga-claude-guest-pass-xig7cxnxcxq7xlzs/47W2mWQ3sAdmkF0BzWXy-5iunz726QgA7XbJ4w43JrA" data-proof>Bukti &amp; Harga</a>
+      <a class="btn secondary" href="https://t.me/taratechupdate" data-tg>Channel Update</a>
+    </div>
+    <p class="note">Pembayaran via QRIS. Pesanan diproses admin setelah pembayaran dikonfirmasi. Ada pertanyaan? Chat admin: @andreyajah.</p>
+  </div>
+
+<script>
+(function () {
+  var BOT_URL = "https://t.me/taratechstudio_bot";
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+
+  function start() {
+    if (tg) {
+      try { tg.ready(); tg.expand(); } catch (e) {}
+      var tp = tg.themeParams || {};
+      var root = document.documentElement.style;
+      if (tp.bg_color) root.setProperty("--bg", tp.bg_color);
+      if (tp.secondary_bg_color) root.setProperty("--bg2", tp.secondary_bg_color);
+      if (tp.text_color) root.setProperty("--text", tp.text_color);
+      if (tp.hint_color) root.setProperty("--hint", tp.hint_color);
+      if (tp.button_color) root.setProperty("--accent", tp.button_color);
+      if (tp.button_text_color) root.setProperty("--accent-text", tp.button_text_color);
+      var user = (tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+      if (user && user.first_name) {
+        document.getElementById("hello").innerHTML =
+          "Halo, <b>" + escapeHtml(user.first_name) + "</b>.";
+      }
+    }
+    var i, els = document.querySelectorAll("[data-bot]");
+    for (i = 0; i < els.length; i++) {
+      els[i].addEventListener("click", function () {
+        if (tg && tg.openTelegramLink) { tg.openTelegramLink(BOT_URL); }
+        else { window.location.href = BOT_URL; }
+      });
+    }
+    var proof = document.querySelector("[data-proof]");
+    if (proof) {
+      proof.addEventListener("click", function (ev) {
+        if (tg && tg.openLink) { ev.preventDefault(); tg.openLink(proof.href); }
+      });
+    }
+    var ch = document.querySelector("[data-tg]");
+    if (ch) {
+      ch.addEventListener("click", function (ev) {
+        if (tg && tg.openTelegramLink) { ev.preventDefault(); tg.openTelegramLink(ch.href); }
+      });
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
