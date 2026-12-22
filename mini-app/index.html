@@ -252,7 +252,7 @@
   <h2>&#9203; Cek Sisa Waktu Akses</h2>
   <div class="card">
     <p style="font-size:14px">Sudah beli akses channel? Cek sisa waktunya lewat bot.</p>
-    <button class="btn" data-bot>Cek Sisa Waktu</button>
+    <button class="btn" data-sisa>Cek Sisa Waktu</button>
   </div>
 
   <h2>&#128161; Bukti &amp; Info Toko</h2>
@@ -267,9 +267,16 @@
 <script>
 (function () {
   var BOT_URL = "https://t.me/taratechstudio_bot";
-  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  var SISA_URL = BOT_URL + "?start=sisawaktu";
+  // JANGAN baca window.Telegram di sini: telegram-web-app.js dimuat
+  // dengan defer, jadi saat blok ini dieksekusi window.Telegram belum
+  // ada — dulu tg ketangkap null selamanya dan semua tombol diam saja
+  // (fallback location.href ke t.me ditelan WebView Mini App).
+  // Baca di dalam start(), yang jalan setelah DOMContentLoaded.
+  var tg = null;
 
   function start() {
+    tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tg) {
       try { tg.ready(); tg.expand(); } catch (e) {}
       var tp = tg.themeParams || {};
@@ -291,6 +298,13 @@
       els[i].addEventListener("click", function () {
         if (tg && tg.openTelegramLink) { tg.openTelegramLink(BOT_URL); }
         else { window.location.href = BOT_URL; }
+      });
+    }
+    var sisa = document.querySelector("[data-sisa]");
+    if (sisa) {
+      sisa.addEventListener("click", function () {
+        if (tg && tg.openTelegramLink) { tg.openTelegramLink(SISA_URL); }
+        else { window.location.href = SISA_URL; }
       });
     }
     var proof = document.querySelector("[data-proof]");
